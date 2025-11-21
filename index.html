@@ -1,1 +1,473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaymentFatzz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
 
+        body {
+            background: linear-gradient(135deg, #1a0000, #330000, #1a0000);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Efek 4D */
+        .dimension-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .cube {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            transform-style: preserve-3d;
+            animation: rotate 20s infinite linear;
+        }
+
+        .cube:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cube:nth-child(2) {
+            top: 70%;
+            left: 80%;
+            animation-delay: -5s;
+        }
+
+        .cube:nth-child(3) {
+            top: 40%;
+            left: 60%;
+            animation-delay: -10s;
+        }
+
+        .cube:nth-child(4) {
+            top: 80%;
+            left: 20%;
+            animation-delay: -15s;
+        }
+
+        .face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .face:nth-child(1) { transform: translateZ(50px); }
+        .face:nth-child(2) { transform: rotateY(180deg) translateZ(50px); }
+        .face:nth-child(3) { transform: rotateY(90deg) translateZ(50px); }
+        .face:nth-child(4) { transform: rotateY(-90deg) translateZ(50px); }
+        .face:nth-child(5) { transform: rotateX(90deg) translateZ(50px); }
+        .face:nth-child(6) { transform: rotateX(-90deg) translateZ(50px); }
+
+        @keyframes rotate {
+            0% { transform: rotateX(0) rotateY(0) rotateZ(0); }
+            100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ff9999;
+            margin-bottom: 20px;
+        }
+
+        .payment-section {
+            background: rgba(40, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .payment-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .payment-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #ff6666;
+        }
+
+        .payment-title i {
+            margin-right: 10px;
+            font-size: 1.8rem;
+        }
+
+        .payment-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .payment-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .payment-number {
+            font-size: 1.3rem;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(135deg, #ff5555, #dd0000);
+        }
+
+        .payment-qr {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .payment-qr img {
+            max-width: 100%;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff3333, #cc0000);
+            color: white;
+            box-shadow: 0 4px 10px rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(255, 0, 0, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 0, 0, 0.1);
+            color: #ff9999;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .social-section {
+            background: rgba(40, 0, 0, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.2);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .social-title {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #ff6666;
+        }
+
+        .social-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #ff9999;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            min-width: 200px;
+            justify-content: center;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 0, 0, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .social-link i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            color: #ff9999;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .payment-details {
+                flex-direction: column;
+            }
+            
+            .payment-info, .payment-qr {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Efek 4 Dimensi -->
+    <div class="dimension-effect">
+        <div class="cube">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <div class="cube">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <div class="cube">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+        <div class="cube">
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+            <div class="face"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>PAYMENT FATZZ ASHVYR</h1>
+            <div class="subtitle"></div>
+        </header>
+
+        <!-- DANA -->
+        <section class="payment-section">
+            <div class="payment-title">
+                <i class="fas fa-wallet"></i>
+                <span>DANA</span>
+            </div>
+            <div class="payment-details">
+                <div class="payment-info">
+                    <div class="payment-number">081563406758</div>
+                    <button class="copy-btn" data-number="081563406758">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOPAY -->
+        <section class="payment-section">
+            <div class="payment-title">
+                <i class="fab fa-google-wallet"></i>
+                <span>GOPAY</span>
+            </div>
+            <div class="payment-details">
+                <div class="payment-info">
+                    <div class="payment-number">081563406758</div>
+                    <button class="copy-btn" data-number="081563406758">
+                        <i class="fas fa-copy"></i> Salin Nomor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- QRIS -->
+        <section class="payment-section">
+            <div class="payment-title">
+                <i class="fas fa-qrcode"></i>
+                <span>QRIS</span>
+            </div>
+            <div class="payment-details">
+                <div class="payment-info">
+                    <p>Scan QR Code di bawah untuk pembayaran:</p>
+                    <button class="copy-btn" data-number="https://files.catbox.moe/hbs0bp.jpg">
+                        <i class="fas fa-copy"></i> Salin Link QRIS
+                    </button>
+                </div>
+                <div class="payment-qr">
+                    <img src="https://files.catbox.moe/hbs0bp.jpg" alt="QRIS Payment">
+                </div>
+            </div>
+        </section>
+
+        <!-- Tombol Download QRIS -->
+        <div class="buttons">
+            <a href="https://files.catbox.moe/hbs0bp.jpg" download="qris-payment.jpg" class="btn btn-primary">
+                <i class="fas fa-download"></i> Download QRIS
+            </a>
+        </div>
+
+        <!-- Informasi Kontak -->
+        <section class="social-section">
+            <div class="social-title">Hubungi Kami</div>
+            <div class="social-links">
+                <a href="https://wa.me/6281563406758" class="social-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+                <a href="https://chat.whatsapp.com/G6stXi2cB83KEyxmfppIvR?mode=hqrc" class="social-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Grup WhatsApp 1
+                </a>
+                <a href="https://whatsapp.com/channel/0029VbAWhkdL2ATxuB5IPa3f" class="social-link" target="_blank">
+                    <i class="fab fa-whatsapp"></i> Grup WhatsApp 2
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p></p>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(function() {
+                alert('Teks berhasil disalin: ' + text);
+            }, function(err) {
+                console.error('Gagal menyalin teks: ', err);
+            });
+        }
+
+        // Menambahkan event listener untuk tombol salin
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const textToCopy = this.getAttribute('data-number');
+                copyToClipboard(textToCopy);
+            });
+        });
+
+        // Animasi tambahan untuk efek 4D
+        document.addEventListener('mousemove', function(e) {
+            const cubes = document.querySelectorAll('.cube');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            
+            cubes.forEach((cube, index) => {
+                const speed = (index + 1) * 0.5;
+                const x = (mouseX - 0.5) * speed * 50;
+                const y = (mouseY - 0.5) * speed * 50;
+                
+                cube.style.transform = `translate(${x}px, ${y}px) rotateX(${mouseY * 360}deg) rotateY(${mouseX * 360}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
